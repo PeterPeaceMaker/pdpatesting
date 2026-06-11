@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iComply — PDPA Comprehensive Assessment | SafeComs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@200;300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#014789;
+  --navy-deep:#012F5B;
+  --navy-ink:#0A1F33;
+  --cyan:#2BB3FF;
+  --sc-red:#B52E36;
+  --sc-orange:#DF992B;
+  --sc-lime:#DAD552;
+  --sc-pink:#C62860;
+  --sc-black:#191715;
+  --green:#2E8B57;
+  --paper:#F7F8FB;
+  --card:#FFFFFF;
+  --line:#E5E9F0;
+  --muted:#5C6E80;
+  --radius:14px;
+  --shadow-sm:0 1px 3px rgba(1,47,91,.06), 0 4px 14px rgba(1,47,91,.05);
+  --shadow-md:0 6px 24px rgba(1,47,91,.10), 0 2px 6px rgba(1,47,91,.06);
+  --shadow-lg:0 18px 50px rgba(1,47,91,.16);
+  --brand-strip:linear-gradient(90deg,var(--sc-red),var(--sc-orange),var(--sc-lime),var(--sc-pink));
+  --font-body:'Roboto','Noto Sans Thai',Helvetica,Arial,sans-serif;
+  --font-head:'Exo 2','Noto Sans Thai',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:
+    radial-gradient(1100px 480px at 88% -8%, rgba(223,153,43,.07), transparent 60%),
+    radial-gradient(900px 420px at -8% 6%, rgba(198,40,96,.06), transparent 55%),
+    var(--paper);
+  color:var(--sc-black);
+  line-height:1.6;
+  padding:0 20px 90px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--navy)}
+
+/* ===== Hero ===== */
+.hero{
+  max-width:980px;margin:0 auto;
+  background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 58%,#0566B8 100%);
+  border-radius:0 0 26px 26px;
+  padding:0;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.hero .strip{height:6px;background:var(--brand-strip)}
+.hero-inner{padding:52px 56px 56px;position:relative}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(620px 300px at 90% 0%, rgba(43,179,255,.22), transparent 65%),
+    radial-gradient(420px 260px at 8% 100%, rgba(198,40,96,.14), transparent 70%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.022) 0 2px, transparent 2px 90px);
+  pointer-events:none;
+}
+/* Language toggle */
+.lang-toggle{
+  position:absolute;top:0;right:56px;z-index:3;
+  display:inline-flex;background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.28);border-radius:0 0 12px 12px;
+  overflow:hidden;backdrop-filter:blur(4px);
+}
+.lang-btn{
+  border:none;background:transparent;color:rgba(255,255,255,.75);
+  font-family:var(--font-head);font-size:13px;font-weight:600;letter-spacing:.8px;
+  padding:9px 18px;cursor:pointer;transition:background .2s,color .2s;
+}
+.lang-btn.active{background:#fff;color:var(--navy)}
+.lang-btn:not(.active):hover{color:#fff}
+.hero-brand{
+  display:flex;align-items:center;gap:18px;margin-bottom:34px;position:relative;
+}
+.brand-logo{
+  width:84px;height:84px;border-radius:16px;
+  background:#fff;
+  display:grid;place-items:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+  padding:8px;flex:0 0 84px;
+}
+.brand-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-tag{color:rgba(255,255,255,.72);font-size:11.5px;letter-spacing:2.8px;text-transform:uppercase;font-weight:300}
+.brand-sub{color:#fff;font-family:var(--font-head);font-weight:500;font-size:15px;letter-spacing:.6px;margin-bottom:4px}
+.hero h1{
+  color:#fff;font-size:clamp(30px,4.4vw,44px);font-weight:300;
+  letter-spacing:-.5px;line-height:1.2;position:relative;
+}
+.hero h1 strong{
+  font-weight:700;
+  background:linear-gradient(90deg,var(--sc-orange),var(--sc-pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{
+  color:rgba(255,255,255,.78);max-width:560px;margin-top:16px;
+  font-weight:300;font-size:16.5px;position:relative;
+}
+.hero-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;position:relative}
+.chip{
+  font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:#fff;border:1px solid rgba(255,255,255,.28);
+  padding:7px 16px;border-radius:100px;font-weight:400;
+  background:rgba(255,255,255,.06);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chip .c1{background:var(--sc-red)} .chip .c2{background:var(--sc-orange)} .chip .c3{background:var(--sc-lime)}
+
+/* ===== Form ===== */
+.wrap{max-width:980px;margin:0 auto}
+.assessment{margin-top:-26px;position:relative;z-index:2}
+.section{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:34px 38px;margin-bottom:22px;
+  transition:box-shadow .25s ease;
+  position:relative;overflow:hidden;
+}
+.section::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:var(--accent,var(--navy));opacity:.85;
+}
+.section:hover{box-shadow:var(--shadow-md)}
+.sec-1{--accent:var(--sc-red)}
+.sec-2{--accent:var(--sc-orange)}
+.sec-3{--accent:var(--sc-pink)}
+.sec-4{--accent:var(--navy)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:22px}
+.sec-num{
+  font-family:var(--font-head);font-weight:200;font-size:42px;
+  color:var(--accent,var(--cyan));line-height:1;min-width:52px;
+}
+.sec-head h3{font-size:20px;font-weight:600;letter-spacing:.2px}
+.sec-head .sub{display:block;font-family:var(--font-body);font-weight:300;font-size:13.5px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
+
+.info-block{
+  background:linear-gradient(180deg,#F4F8FD,#EFF4FA);
+  border:1px solid #DEE8F3;border-left:3px solid var(--accent,var(--cyan));
+  padding:16px 20px;margin:6px 0 14px;border-radius:10px;
+  font-size:13.8px;color:#37516B;line-height:1.62;font-weight:300;
+}
+.info-block strong{color:var(--navy);font-weight:500}
+.info-block em{color:#5C7A99}
+.info-block ul{margin-top:6px;padding-left:18px}
+
+/* Card checkboxes */
+.opt{
+  display:flex;align-items:flex-start;gap:16px;
+  border:1px solid var(--line);border-radius:11px;
+  padding:16px 20px;margin-bottom:12px;cursor:pointer;
+  background:#fff;
+  transition:border-color .2s, background .2s, box-shadow .2s;
+  font-size:15px;color:#2A3A4A;
+}
+.opt:hover{border-color:#C9D8E8;box-shadow:0 2px 10px rgba(1,71,137,.07)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.box{
+  flex:0 0 22px;height:22px;margin-top:2px;border-radius:6px;
+  border:2px solid #B9C9D8;background:#fff;position:relative;
+  transition:all .18s ease;
+}
+.box::after{
+  content:"";position:absolute;left:5.5px;top:1.5px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);
+  transition:transform .16s ease;
+}
+.opt input:checked ~ .box{background:var(--navy);border-color:var(--navy)}
+.opt input:checked ~ .box::after{transform:rotate(45deg) scale(1)}
+.opt input:checked ~ .opt-label{color:var(--navy-ink);font-weight:500}
+.opt:has(input:checked){background:#F4F9FE;border-color:#9CCBF0}
+.opt input:focus-visible ~ .box{outline:3px solid rgba(43,179,255,.45);outline-offset:2px}
+
+/* Submit */
+.btn-submit{
+  display:block;width:100%;padding:19px;margin-top:30px;
+  background:linear-gradient(135deg,var(--navy) 0%,#0566B8 100%);
+  color:#fff;border:none;border-radius:13px;
+  font-family:var(--font-head);font-size:17px;font-weight:600;letter-spacing:1.4px;
+  text-transform:uppercase;cursor:pointer;
+  box-shadow:0 10px 28px rgba(1,71,137,.35);
+  transition:transform .18s ease, box-shadow .18s ease;
+  position:relative;overflow:hidden;
+}
+.btn-submit::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:var(--brand-strip);opacity:.9;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(1,71,137,.42)}
+.btn-submit:active{transform:translateY(0)}
+
+/* ===== Results ===== */
+#result-container{display:none;margin-top:54px}
+.result-head{text-align:center;margin-bottom:34px}
+.result-head .eyebrow{
+  font-size:12px;letter-spacing:3.5px;text-transform:uppercase;color:var(--sc-orange);
+  font-weight:500;display:block;margin-bottom:8px;
+}
+.result-head h2{font-size:30px;font-weight:300;letter-spacing:-.3px}
+
+/* Gauge */
+.status-panel{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow-md);padding:44px 36px;text-align:center;margin-bottom:26px;
+  position:relative;overflow:hidden;
+}
+.status-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--bar,var(--brand-strip))}
+.gauge{width:190px;height:190px;margin:0 auto 22px;position:relative}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .track{fill:none;stroke:#EEF2F7;stroke-width:13}
+.gauge .meter{
+  fill:none;stroke-width:13;stroke-linecap:round;
+  stroke-dasharray:502;stroke-dashoffset:502;
+  transition:stroke-dashoffset 1.1s cubic-bezier(.25,.7,.3,1), stroke .4s;
+}
+.gauge-val{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--font-head);font-size:44px;font-weight:300;color:var(--navy-ink);
+}
+.gauge-val small{font-size:15px;color:var(--muted);font-weight:400;margin-top:-6px}
+.status-title{font-family:var(--font-head);font-size:25px;font-weight:600;margin-bottom:8px}
+.status-desc{color:var(--muted);max-width:520px;margin:0 auto;font-weight:300;font-size:15.5px}
+.s-red .status-title{color:var(--sc-red)} .s-red{--bar:var(--sc-red)}
+.s-amber .status-title{color:#B07415} .s-amber{--bar:var(--sc-orange)}
+.s-green .status-title{color:var(--green)} .s-green{--bar:var(--green)}
+
+.result-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:28px 34px;margin-bottom:18px;
+  opacity:0;transform:translateY(14px);
+  animation:rise .5s ease forwards;
+}
+.result-card:nth-of-type(2){animation-delay:.08s}
+.result-card:nth-of-type(3){animation-delay:.16s}
+.result-card:nth-of-type(4){animation-delay:.24s}
+.result-card:nth-of-type(5){animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:none}}
+.rc-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rc-icon{
+  width:36px;height:36px;border-radius:9px;display:grid;place-items:center;
+  font-size:17px;background:#F2F6FB;border:1px solid #E0E9F3;flex:0 0 36px;
+}
+.rc-head h4{font-size:17px;font-weight:600;letter-spacing:.2px}
+.result-card ul{padding-left:20px;color:#3A4C5E;font-weight:300;font-size:14.8px}
+.result-card li{margin-bottom:9px}
+.result-card li::marker{color:var(--sc-orange)}
+.highlight{color:var(--sc-red);font-weight:500}
+.pitch{
+  margin-top:18px;border-radius:11px;padding:18px 22px;
+  background:linear-gradient(135deg,#013A6F,#0566B8);
+  color:#fff;font-size:14.5px;font-weight:300;line-height:1.6;
+  box-shadow:0 8px 22px rgba(1,71,137,.28);
+  position:relative;overflow:hidden;
+}
+.pitch::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand-strip)}
+.pitch strong{color:var(--cyan);font-weight:600}
+
+.reco{border-top:3px solid transparent;border-image:var(--brand-strip) 1;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.reco li strong{color:var(--navy);font-weight:500}
+
+/* ===== Contact ===== */
+.contact{
+  max-width:980px;margin:60px auto 0;
+  background:linear-gradient(135deg,var(--navy-deep),var(--navy));
+  border-radius:20px;box-shadow:var(--shadow-lg);
+  position:relative;overflow:hidden;
+}
+.contact::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--brand-strip)}
+.contact-inner{
+  padding:42px 48px;display:flex;align-items:center;gap:36px;flex-wrap:wrap;
+  justify-content:space-between;
+}
+.contact-title h3{color:#fff;font-size:22px;font-weight:600;letter-spacing:.3px}
+.contact-title p{color:rgba(255,255,255,.65);font-weight:300;font-size:14px;margin-top:4px}
+.contact-items{display:flex;gap:18px;flex-wrap:wrap}
+.contact-item{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:13px;padding:16px 22px;min-width:260px;
+  transition:background .2s;
+}
+.contact-item:hover{background:rgba(255,255,255,.12)}
+.ci-icon{
+  width:42px;height:42px;border-radius:11px;flex:0 0 42px;
+  display:grid;place-items:center;font-size:18px;
+}
+.ci-mail{background:linear-gradient(135deg,var(--sc-red),var(--sc-pink))}
+.ci-phone{background:linear-gradient(135deg,var(--sc-orange),var(--sc-lime))}
+.ci-label{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:400}
+.ci-value{font-family:var(--font-head);color:#fff;font-size:16.5px;font-weight:500;letter-spacing:.3px}
+.ci-value a{color:#fff;text-decoration:none}
+.ci-value a:hover{color:var(--cyan)}
+
+footer{
+  max-width:980px;margin:28px auto 0;text-align:center;
+  color:var(--muted);font-size:12.5px;font-weight:300;letter-spacing:.4px;
+}
+footer .ft-brand{font-family:var(--font-head);color:var(--navy);font-weight:600;letter-spacing:1px}
+
+/* ===== Print bar (screen) ===== */
+.print-bar{display:flex;justify-content:center;margin:6px 0 28px}
+.btn-print{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 30px;border-radius:100px;cursor:pointer;
+  background:#fff;color:var(--navy);
+  border:1.5px solid var(--navy);
+  font-family:var(--font-head);font-size:14.5px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;
+  transition:background .2s, color .2s, box-shadow .2s;
+}
+.btn-print:hover{background:var(--navy);color:#fff;box-shadow:0 8px 22px rgba(1,71,137,.28)}
+.print-header{display:none}
+
+/* ===== Print / Save as PDF ===== */
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;padding:0;font-size:12px}
+  .hero, #pdpaForm, .print-bar, .contact, footer{display:none!important}
+  .assessment{margin-top:0}
+  #result-container{display:block!important;margin-top:0}
+  .print-header{
+    display:flex;align-items:center;gap:16px;
+    border-bottom:2.5px solid var(--navy);padding-bottom:14px;margin-bottom:22px;
+  }
+  .print-header img{width:58px;height:58px;object-fit:contain}
+  .ph-title{font-family:var(--font-head);font-size:17px;font-weight:700;color:var(--navy)}
+  .ph-meta{font-size:11px;color:#5C6E80;letter-spacing:.6px;margin-top:2px}
+  .result-head{margin-bottom:18px}
+  .result-head h2{font-size:21px}
+  .status-panel, .result-card{
+    opacity:1!important;transform:none!important;animation:none!important;
+    box-shadow:none!important;border:1px solid #C9D3DE;
+    break-inside:avoid;page-break-inside:avoid;
+    padding:18px 22px;margin-bottom:12px;
+  }
+  .gauge{width:140px;height:140px;margin-bottom:14px}
+  .gauge svg{width:140px;height:140px}
+  .gauge .meter{transition:none!important}
+  .gauge-val{font-size:32px}
+  .status-title{font-size:18px}
+  .pitch{box-shadow:none!important}
+  .rc-head{margin-bottom:10px;padding-bottom:8px}
+  .result-card li{margin-bottom:5px}
+}
+
+@media (max-width:640px){
+  .hero-inner{padding:54px 26px 42px}
+  .lang-toggle{right:26px}
+  .section{padding:26px 22px}
+  .sec-num{font-size:32px;min-width:40px}
+  .brand-logo{width:68px;height:68px;flex-basis:68px}
+  .contact-inner{padding:32px 26px;flex-direction:column;align-items:stretch;gap:22px}
+  .contact-items{flex-direction:column}
+  .contact-item{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="strip"></div>
+  <div class="hero-inner">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+      <button type="button" class="lang-btn" id="btnTH" onclick="setLang('th')">ไทย</button>
+    </div>
+    <div class="hero-brand">
+      <div class="brand-logo">
+        <img src="data:image/jpeg;base64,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" alt="SafeComs logo">
+      </div>
+      <div>
+        <div class="brand-sub" data-i18n="brandSub">Cybersecurity &amp; IT Services — Since 1999</div>
+        <div class="brand-tag">Secure · Comply · Simplify</div>
+      </div>
+    </div>
+    <h1><span data-i18n="heroT1">PDPA Compliance</span> <strong data-i18n="heroT2">Workshop</strong></h1>
+    <p data-i18n="heroDesc">Select the options that match your organization's current operations to evaluate your compliance readiness under Thailand's Personal Data Protection Act.</p>
+    <div class="hero-chips">
+      <span class="chip"><i class="c1"></i><span data-i18n="chip1">PDPA B.E. 2562</span></span>
+      <span class="chip"><i class="c2"></i><span data-i18n="chip2">Powered by iComply</span></span>
+      <span class="chip"><i class="c3"></i>We Secure Your Growth</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap assessment">
+<form id="pdpaForm">
+
+  <div class="section sec-1">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <h3><span data-i18n="sec1">Data Types &amp; Sources</span>
+        <span class="sub" data-i18n="sec1sub">What personal data does your organization collect, and through which channels?</span>
+      </h3>
+    </div>
+
+    <div class="info-block" data-i18n-html="info1"></div>
+    <label class="opt"><input type="checkbox" class="data-map" data-key="gp"><span class="box"></span><span class="opt-label" data-i18n="lbl_gp">Collects general personal data.</span></label>
+
+    <div class="info-block" data-i18n-html="info2"></div>
+    <label class="opt"><input type="checkbox" class="risk-high" data-key="sens"><span class="box"></span><span class="opt-label" data-i18n="lbl_sens">Collects sensitive personal data.</span></label>
+
+    <label class="opt"><input type="checkbox" class="data-map" data-key="multi"><span class="box"></span><span class="opt-label" data-i18n="lbl_multi">Collects data from multiple channels (Website, Paper forms, Applications).</span></label>
+  </div>
+
+  <div class="section sec-2">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <h3><span data-i18n="sec2">Storage &amp; Access</span>
+        <span class="sub" data-i18n="sec2sub">Where is data stored, and who can reach it?</span>
+      </h3>
+    </div>
+    <label class="opt"><input type="checkbox" class="risk-high" data-key="xborder"><span class="box"></span><span class="opt-label" data-i18n="lbl_xborder">Stores or transfers data outside Thailand (including foreign Cloud servers).</span></label>
+    <label class="opt"><input type="checkbox" class="risk-high" data-key="dpa"><span class="box"></span><span class="opt-label" data-i18n="lbl_dpa">Allows third parties/outsources to access data without a Data Processing Agreement (DPA).</span></label>
+    <label class="opt"><input type="checkbox" class="risk-med" data-key="access"><span class="box"></span><span class="opt-label" data-i18n="lbl_access">Employees can access data without strict access controls or role limitations.</span></label>
+  </div>
+
+  <div class="section sec-3">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <h3><span data-i18n="sec3">Usage &amp; Security</span>
+        <span class="sub" data-i18n="sec3sub">How is data protected while in use?</span>
+      </h3>
+    </div>
+    <label class="opt"><input type="checkbox" class="risk-high" data-key="security"><span class="box"></span><span class="opt-label" data-i18n="lbl_security">Lacks clear data security measures (e.g., encryption, strong passwords).</span></label>
+    <label class="opt"><input type="checkbox" class="risk-med" data-key="breach"><span class="box"></span><span class="opt-label" data-i18n="lbl_breach">No incident response plan in place for Data Breaches.</span></label>
+  </div>
+
+  <div class="section sec-4">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <h3><span data-i18n="sec4">Consent &amp; Data Subject Rights</span>
+        <span class="sub" data-i18n="sec4sub">Are individuals informed, and can they exercise their rights?</span>
+      </h3>
+    </div>
+    <label class="opt"><input type="checkbox" class="risk-high" data-key="notice"><span class="box"></span><span class="opt-label" data-i18n="lbl_notice">No Privacy Notice provided and no explicit consent collected before gathering data.</span></label>
+    <label class="opt"><input type="checkbox" class="risk-high" data-key="dsr"><span class="box"></span><span class="opt-label" data-i18n="lbl_dsr">No channels or forms for Data Subject Rights requests (e.g., request to access or delete data).</span></label>
+    <label class="opt"><input type="checkbox" class="risk-med" data-key="retention"><span class="box"></span><span class="opt-label" data-i18n="lbl_retention">No clear data retention and destruction policy when data is no longer needed.</span></label>
+  </div>
+
+  <button type="button" class="btn-submit" onclick="evaluatePDPA(true)" data-i18n="analyze">Analyze PDPA Compliance Status</button>
+</form>
+
+<div id="result-container">
+  <div class="result-head">
+    <span class="eyebrow" data-i18n="eyebrow">Assessment Results</span>
+    <h2 data-i18n="resultH2">Your Compliance Readiness</h2>
+  </div>
+
+  <div class="print-header">
+    <img src="data:image/jpeg;base64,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" alt="SafeComs logo">
+    <div>
+      <div class="ph-title" data-i18n="printTitle">PDPA Compliance Workshop — Assessment Results</div>
+      <div class="ph-meta">SafeComs &middot; Secure &middot; Comply &middot; Simplify &middot; info@safecoms.com &middot; +66 2 105 4520 &middot; <span data-i18n="assessedOn">Assessed on</span> <span id="printDate"></span></div>
+    </div>
+  </div>
+
+  <div class="print-bar">
+    <button type="button" class="btn-print" onclick="printResults()"><span>&#128424;</span> <span data-i18n="printBtn">Print / Save as PDF</span></button>
+  </div>
+
+  <div id="statusPanel" class="status-panel">
+    <div class="gauge">
+      <svg width="190" height="190" viewBox="0 0 190 190">
+        <circle class="track" cx="95" cy="95" r="80"></circle>
+        <circle class="meter" id="gaugeMeter" cx="95" cy="95" r="80" stroke="#014789"></circle>
+      </svg>
+      <div class="gauge-val"><div><span id="gaugeNum">0</span><small>%</small></div></div>
+    </div>
+    <div class="status-title" id="statusTitle"></div>
+    <p class="status-desc" id="statusDesc"></p>
+  </div>
+
+  <div class="result-card">
+    <div class="rc-head"><div class="rc-icon">🗺️</div><h4 data-i18n="cardDataMap">Data Map Overview</h4></div>
+    <ul id="outDataMap"></ul>
+  </div>
+
+  <div class="result-card">
+    <div class="rc-head"><div class="rc-icon">🚨</div><h4 data-i18n="cardHigh">High-Risk Areas</h4></div>
+    <ul id="outHighRisk"></ul>
+  </div>
+
+  <div class="result-card">
+    <div class="rc-head"><div class="rc-icon">⚠️</div><h4 data-i18n="cardGaps">Compliance Gaps</h4></div>
+    <ul id="outGaps"></ul>
+  </div>
+
+  <div class="result-card">
+    <div class="rc-head"><div class="rc-icon">✅</div><h4 data-i18n="cardAction">Urgent Action Plan</h4></div>
+    <ul id="outAction"></ul>
+    <div class="pitch" data-i18n-html="pitch"></div>
+  </div>
+
+  <div class="result-card reco">
+    <div class="rc-head"><div class="rc-icon">🚀</div><h4 data-i18n="cardReco">Recommendations for Further Development &amp; Compliance</h4></div>
+    <ul data-i18n-html="recoList"></ul>
+  </div>
+</div>
+</main>
+
+<section class="contact">
+  <div class="contact-inner">
+    <div class="contact-title">
+      <h3 data-i18n="contactTitle">Ready to close your compliance gaps?</h3>
+      <p data-i18n="contactSub">Talk to the SafeComs team about iComply today.</p>
+    </div>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="ci-icon ci-mail">✉️</div>
+        <div>
+          <div class="ci-label">Send Us Mail</div>
+          <div class="ci-value"><a href="mailto:info@safecoms.com">info@safecoms.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon ci-phone">📞</div>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-value"><a href="tel:+6621054520">+66 2 105 4520</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="ft-brand">SafeComs</span> &nbsp;·&nbsp; We Secure Your Growth
+</footer>
+
+<script>
+// ===================== i18n =====================
+const I18N = {
+  en: {
+    brandSub: 'Cybersecurity & IT Services — Since 1999',
+    heroT1: 'PDPA Compliance', heroT2: 'Workshop',
+    heroDesc: "Select the options that match your organization's current operations to evaluate your compliance readiness under Thailand's Personal Data Protection Act.",
+    chip1: 'PDPA B.E. 2562', chip2: 'Powered by iComply',
+    sec1: 'Data Types & Sources', sec1sub: 'What personal data does your organization collect, and through which channels?',
+    sec2: 'Storage & Access', sec2sub: 'Where is data stored, and who can reach it?',
+    sec3: 'Usage & Security', sec3sub: 'How is data protected while in use?',
+    sec4: 'Consent & Data Subject Rights', sec4sub: 'Are individuals informed, and can they exercise their rights?',
+    info1: '<strong>General Personal Data</strong> — Data that can directly or indirectly identify a living individual, including both physical and digital footprints.<ul><li><em>Examples: Name, address, phone number, email, national ID, bank account, CCTV footage, vehicle license plates, IP addresses, Cookie IDs, social media profiles, and employee performance reviews.</em></li></ul>',
+    info2: '<strong>Sensitive Personal Data</strong> — Highly sensitive information with a risk of discrimination or severe impact on fundamental rights. Special care and explicit consent are required.<ul><li><em>Examples: Race, religion, political opinions, health/medical records, criminal history, biometric data (fingerprints/facial recognition used for time attendance), disabilities, sexual orientation, and trade union membership.</em></li></ul>',
+    lbl_gp: 'Collects general personal data.',
+    lbl_sens: 'Collects sensitive personal data.',
+    lbl_multi: 'Collects data from multiple channels (Website, Paper forms, Applications).',
+    lbl_xborder: 'Stores or transfers data outside Thailand (including foreign Cloud servers).',
+    lbl_dpa: 'Allows third parties/outsources to access data without a Data Processing Agreement (DPA).',
+    lbl_access: 'Employees can access data without strict access controls or role limitations.',
+    lbl_security: 'Lacks clear data security measures (e.g., encryption, strong passwords).',
+    lbl_breach: 'No incident response plan in place for Data Breaches.',
+    lbl_notice: 'No Privacy Notice provided and no explicit consent collected before gathering data.',
+    lbl_dsr: 'No channels or forms for Data Subject Rights requests (e.g., request to access or delete data).',
+    lbl_retention: 'No clear data retention and destruction policy when data is no longer needed.',
+    items: {
+      gp: 'Collects general personal data (Name, Phone, Email, ID, Bank Account, CCTV, Digital Logs).',
+      sens: 'Collects sensitive personal data (Religion, Health, Biometrics/Fingerprints, Criminal Records).',
+      multi: 'Collects data from multiple sources (Website, Paper forms, Apps).',
+      xborder: 'Stores or transfers data outside Thailand (including foreign Cloud servers).',
+      dpa: 'Allows third parties/outsources to access data without a Data Processing Agreement (DPA).',
+      access: 'Employees can access data without access control or role limitations.',
+      security: 'Lacks clear data security measures (e.g., encryption, strong passwords).',
+      breach: 'No incident response plan for Data Breaches.',
+      notice: 'No Privacy Notice provided and no explicit consent collected.',
+      dsr: 'No channels or forms for Data Subject Rights requests.',
+      retention: 'No clear data retention and destruction policy.'
+    },
+    analyze: 'Analyze PDPA Compliance Status',
+    eyebrow: 'Assessment Results', resultH2: 'Your Compliance Readiness',
+    cardDataMap: 'Data Map Overview', cardHigh: 'High-Risk Areas', cardGaps: 'Compliance Gaps',
+    cardAction: 'Urgent Action Plan', cardReco: 'Recommendations for Further Development & Compliance',
+    pitch: '✨ <strong>iComply</strong> easily resolves all these gaps with automated Privacy Notices, Data Mapping tools, and a fully compliant Data Subject Rights (DSR) management system.',
+    recoList: '<li><strong>Audit Data Flows:</strong> Regularly map and inventory all data to clearly track where it is collected, stored, and who has access.</li><li><strong>Upgrade Security Measures:</strong> Implement strict role-based access controls, data encryption, and secure storage protocols to prevent breaches.</li><li><strong>Automate Consent Management:</strong> Deploy a digital system to legally collect, record, and manage explicit consent, especially for sensitive data.</li><li><strong>Update Legal Documents:</strong> Continuously review and update Privacy Notices, consent forms, and vendor agreements (DPA) to match current business operations.</li><li><strong>Streamline User Rights:</strong> Utilize a compliance platform to systematically handle Data Subject Rights (DSR) requests and automatically generate Records of Processing Activities (RoPA).</li>',
+    statusRed: 'Status: Critical Risk', statusRedDesc: 'Your organization is at high risk of PDPA violation and potential penalties. Immediate action is required.',
+    statusAmber: 'Status: Moderate Risk (Warning)', statusAmberDesc: 'Certain processes are not fully secure. Improvements are needed to close compliance gaps.',
+    statusGreen: 'Status: Good Initial Readiness', statusGreenDesc: 'We recommend maintaining this standard and performing regular audits using iComply.',
+    dmUnclear: 'Data landscape is unclear. A comprehensive Data Inventory is required.',
+    noCritical: 'No critical risks detected in the initial assessment.',
+    basicOk: 'Basic processes align with PDPA requirements.',
+    gapPrefix: 'Gap identified: ',
+    actAnnual: 'Conduct annual policy reviews and regular compliance audits.',
+    actSens: 'Implement a specific Consent Management system for sensitive data.',
+    actDsr: 'Establish a Data Subject Rights (DSR) channel to handle user requests.',
+    actNotice: 'Draft and publish a clear Privacy Notice across all data collection channels.',
+    actDpaX: 'Execute Data Processing Agreements (DPA) with all vendors and third parties.',
+    actRopa: 'Create a Record of Processing Activities (RoPA) to track all data flows.',
+    printBtn: 'Print / Save as PDF',
+    printTitle: 'PDPA Compliance Workshop — Assessment Results',
+    assessedOn: 'Assessed on',
+    contactTitle: 'Ready to close your compliance gaps?',
+    contactSub: 'Talk to the SafeComs team about iComply today.'
+  },
+  th: {
+    brandSub: 'บริการไซเบอร์ซีเคียวริตี้และไอที — ตั้งแต่ปี 1999',
+    heroT1: 'เวิร์กชอปประเมินความพร้อม', heroT2: 'PDPA',
+    heroDesc: 'เลือกข้อที่ตรงกับการดำเนินงานปัจจุบันขององค์กรของคุณ เพื่อประเมินความพร้อมตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562',
+    chip1: 'PDPA พ.ศ. 2562', chip2: 'ขับเคลื่อนด้วย iComply',
+    sec1: 'ประเภทและแหล่งที่มาของข้อมูล', sec1sub: 'องค์กรของคุณเก็บข้อมูลส่วนบุคคลประเภทใด ผ่านช่องทางไหนบ้าง',
+    sec2: 'การจัดเก็บและการเข้าถึง', sec2sub: 'ข้อมูลถูกเก็บไว้ที่ไหน และใครเข้าถึงได้บ้าง',
+    sec3: 'การใช้งานและความปลอดภัย', sec3sub: 'ข้อมูลได้รับการปกป้องอย่างไรระหว่างการใช้งาน',
+    sec4: 'ความยินยอมและสิทธิของเจ้าของข้อมูล', sec4sub: 'เจ้าของข้อมูลได้รับแจ้งและสามารถใช้สิทธิได้หรือไม่',
+    info1: '<strong>ข้อมูลส่วนบุคคลทั่วไป</strong> — ข้อมูลที่สามารถระบุตัวบุคคลที่มีชีวิตได้ ทั้งทางตรงและทางอ้อม ครอบคลุมทั้งร่องรอยทางกายภาพและดิจิทัล<ul><li><em>ตัวอย่าง: ชื่อ ที่อยู่ เบอร์โทรศัพท์ อีเมล เลขบัตรประชาชน บัญชีธนาคาร ภาพกล้องวงจรปิด ทะเบียนรถ IP Address, Cookie ID, โปรไฟล์โซเชียลมีเดีย และผลประเมินการทำงานของพนักงาน</em></li></ul>',
+    info2: '<strong>ข้อมูลส่วนบุคคลที่มีความอ่อนไหว</strong> — ข้อมูลที่มีความเสี่ยงต่อการถูกเลือกปฏิบัติ หรือกระทบต่อสิทธิเสรีภาพขั้นพื้นฐานอย่างร้ายแรง ต้องดูแลเป็นพิเศษและขอความยินยอมโดยชัดแจ้ง<ul><li><em>ตัวอย่าง: เชื้อชาติ ศาสนา ความคิดเห็นทางการเมือง ข้อมูลสุขภาพ/เวชระเบียน ประวัติอาชญากรรม ข้อมูลชีวภาพ (ลายนิ้วมือ/สแกนใบหน้าสำหรับลงเวลา) ความพิการ พฤติกรรมทางเพศ และข้อมูลสหภาพแรงงาน</em></li></ul>',
+    lbl_gp: 'มีการเก็บรวบรวมข้อมูลส่วนบุคคลทั่วไป',
+    lbl_sens: 'มีการเก็บรวบรวมข้อมูลส่วนบุคคลที่มีความอ่อนไหว',
+    lbl_multi: 'เก็บข้อมูลจากหลายช่องทาง (เว็บไซต์ แบบฟอร์มกระดาษ แอปพลิเคชัน)',
+    lbl_xborder: 'จัดเก็บหรือส่งข้อมูลออกนอกประเทศไทย (รวมถึงเซิร์ฟเวอร์ Cloud ต่างประเทศ)',
+    lbl_dpa: 'ให้บุคคลภายนอก/ผู้รับจ้างเข้าถึงข้อมูลโดยไม่มีสัญญาประมวลผลข้อมูล (DPA)',
+    lbl_access: 'พนักงานเข้าถึงข้อมูลได้โดยไม่มีการควบคุมสิทธิ์หรือจำกัดตามบทบาทหน้าที่',
+    lbl_security: 'ยังไม่มีมาตรการรักษาความปลอดภัยของข้อมูลที่ชัดเจน (เช่น การเข้ารหัส รหัสผ่านที่รัดกุม)',
+    lbl_breach: 'ยังไม่มีแผนรับมือเหตุการณ์ข้อมูลรั่วไหล (Data Breach)',
+    lbl_notice: 'ไม่มี Privacy Notice และไม่ได้ขอความยินยอมโดยชัดแจ้งก่อนเก็บข้อมูล',
+    lbl_dsr: 'ไม่มีช่องทางหรือแบบฟอร์มรองรับการใช้สิทธิของเจ้าของข้อมูล (เช่น ขอเข้าถึงหรือลบข้อมูล)',
+    lbl_retention: 'ไม่มีนโยบายระยะเวลาจัดเก็บและทำลายข้อมูลที่ชัดเจนเมื่อหมดความจำเป็น',
+    items: {
+      gp: 'เก็บรวบรวมข้อมูลส่วนบุคคลทั่วไป (ชื่อ เบอร์โทร อีเมล เลขบัตร บัญชีธนาคาร CCTV ข้อมูลดิจิทัล)',
+      sens: 'เก็บข้อมูลส่วนบุคคลที่มีความอ่อนไหว (ศาสนา สุขภาพ ชีวภาพ/ลายนิ้วมือ ประวัติอาชญากรรม)',
+      multi: 'เก็บข้อมูลจากหลายแหล่ง (เว็บไซต์ แบบฟอร์มกระดาษ แอปพลิเคชัน)',
+      xborder: 'จัดเก็บ/ส่งข้อมูลออกนอกประเทศไทย (รวมถึง Cloud ต่างประเทศ)',
+      dpa: 'บุคคลภายนอกเข้าถึงข้อมูลโดยไม่มีสัญญาประมวลผลข้อมูล (DPA)',
+      access: 'พนักงานเข้าถึงข้อมูลโดยไม่มีการควบคุมสิทธิ์ตามบทบาท',
+      security: 'ขาดมาตรการรักษาความปลอดภัยของข้อมูล (การเข้ารหัส รหัสผ่าน)',
+      breach: 'ไม่มีแผนรับมือเหตุการณ์ข้อมูลรั่วไหล (Data Breach)',
+      notice: 'ไม่มี Privacy Notice และไม่ได้ขอความยินยอมโดยชัดแจ้ง',
+      dsr: 'ไม่มีช่องทางรองรับการใช้สิทธิของเจ้าของข้อมูล (DSR)',
+      retention: 'ไม่มีนโยบายจัดเก็บและทำลายข้อมูลที่ชัดเจน'
+    },
+    analyze: 'วิเคราะห์สถานะความพร้อม PDPA',
+    eyebrow: 'ผลการประเมิน', resultH2: 'ความพร้อมด้าน Compliance ขององค์กรคุณ',
+    cardDataMap: 'ภาพรวม Data Map', cardHigh: 'จุดเสี่ยงสูง', cardGaps: 'ช่องว่างด้าน Compliance',
+    cardAction: 'แผนปฏิบัติการเร่งด่วน', cardReco: 'ข้อเสนอแนะเพื่อพัฒนาและยกระดับ Compliance',
+    pitch: '✨ <strong>iComply</strong> ช่วยปิดช่องว่างเหล่านี้ได้อย่างง่ายดาย ด้วย Privacy Notice อัตโนมัติ เครื่องมือ Data Mapping และระบบจัดการสิทธิของเจ้าของข้อมูล (DSR) ที่สอดคล้องตามกฎหมายครบถ้วน',
+    recoList: '<li><strong>ตรวจสอบเส้นทางข้อมูล (Audit Data Flows):</strong> จัดทำแผนผังและบัญชีข้อมูลอย่างสม่ำเสมอ เพื่อติดตามว่าข้อมูลถูกเก็บที่ไหน และใครเข้าถึงได้บ้าง</li><li><strong>ยกระดับมาตรการความปลอดภัย:</strong> ควบคุมสิทธิ์การเข้าถึงตามบทบาท เข้ารหัสข้อมูล และจัดเก็บอย่างปลอดภัยเพื่อป้องกันข้อมูลรั่วไหล</li><li><strong>จัดการความยินยอมแบบอัตโนมัติ:</strong> ใช้ระบบดิจิทัลในการขอ บันทึก และจัดการความยินยอมโดยชัดแจ้งอย่างถูกกฎหมาย โดยเฉพาะข้อมูลอ่อนไหว</li><li><strong>ปรับปรุงเอกสารทางกฎหมาย:</strong> ทบทวน Privacy Notice แบบฟอร์มความยินยอม และสัญญากับผู้ให้บริการ (DPA) ให้สอดคล้องกับการดำเนินธุรกิจปัจจุบันอยู่เสมอ</li><li><strong>จัดการสิทธิเจ้าของข้อมูลอย่างเป็นระบบ:</strong> ใช้แพลตฟอร์ม Compliance รองรับคำขอใช้สิทธิ (DSR) และสร้างบันทึกรายการประมวลผล (RoPA) โดยอัตโนมัติ</li>',
+    statusRed: 'สถานะ: ความเสี่ยงระดับวิกฤต', statusRedDesc: 'องค์กรของคุณมีความเสี่ยงสูงที่จะไม่สอดคล้องกับ PDPA และอาจถูกลงโทษตามกฎหมาย จำเป็นต้องดำเนินการแก้ไขทันที',
+    statusAmber: 'สถานะ: ความเสี่ยงปานกลาง (ควรเฝ้าระวัง)', statusAmberDesc: 'บางกระบวนการยังไม่ปลอดภัยเพียงพอ ควรปรับปรุงเพื่อปิดช่องว่างด้าน Compliance',
+    statusGreen: 'สถานะ: ความพร้อมเบื้องต้นอยู่ในเกณฑ์ดี', statusGreenDesc: 'แนะนำให้รักษามาตรฐานนี้ และตรวจสอบอย่างสม่ำเสมอด้วย iComply',
+    dmUnclear: 'ภาพรวมข้อมูลยังไม่ชัดเจน จำเป็นต้องจัดทำ Data Inventory อย่างครอบคลุม',
+    noCritical: 'ไม่พบความเสี่ยงระดับวิกฤตจากการประเมินเบื้องต้น',
+    basicOk: 'กระบวนการพื้นฐานสอดคล้องกับข้อกำหนดของ PDPA',
+    gapPrefix: 'พบช่องว่าง: ',
+    actAnnual: 'ทบทวนนโยบายประจำปีและตรวจสอบ Compliance อย่างสม่ำเสมอ',
+    actSens: 'นำระบบจัดการความยินยอม (Consent Management) สำหรับข้อมูลอ่อนไหวมาใช้โดยเฉพาะ',
+    actDsr: 'จัดตั้งช่องทางรองรับการใช้สิทธิของเจ้าของข้อมูล (DSR) เพื่อจัดการคำขอ',
+    actNotice: 'จัดทำและเผยแพร่ Privacy Notice ให้ครบทุกช่องทางการเก็บข้อมูล',
+    actDpaX: 'จัดทำสัญญาประมวลผลข้อมูล (DPA) กับผู้ให้บริการและบุคคลภายนอกทุกราย',
+    actRopa: 'จัดทำบันทึกรายการกิจกรรมการประมวลผล (RoPA) เพื่อติดตามเส้นทางข้อมูลทั้งหมด',
+    printBtn: 'พิมพ์ / บันทึกเป็น PDF',
+    printTitle: 'เวิร์กชอปประเมินความพร้อม PDPA — ผลการประเมิน',
+    assessedOn: 'ประเมินเมื่อ',
+    contactTitle: 'พร้อมปิดช่องว่างด้าน Compliance แล้วหรือยัง?',
+    contactSub: 'ติดต่อทีม SafeComs เพื่อพูดคุยเรื่อง iComply ได้วันนี้'
+  }
+};
+
+let lang = 'en';
+let evaluated = false;
+
+function setLang(newLang) {
+  lang = newLang;
+  document.documentElement.lang = newLang;
+  document.getElementById('btnEN').classList.toggle('active', newLang === 'en');
+  document.getElementById('btnTH').classList.toggle('active', newLang === 'th');
+
+  const t = I18N[newLang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  // Re-render results in the new language if already evaluated
+  if (evaluated) evaluatePDPA(false);
+}
+
+// ===================== Evaluation =====================
+function evaluatePDPA(doScroll) {
+  const t = I18N[lang];
+  evaluated = true;
+
+  const highRisks = [...document.querySelectorAll('.risk-high:checked')];
+  const medRisks  = [...document.querySelectorAll('.risk-med:checked')];
+  const dataMaps  = [...document.querySelectorAll('.data-map:checked')];
+  const checkedKey = k => !!document.querySelector(`[data-key="${k}"]:checked`);
+  const txt = el => t.items[el.dataset.key];
+
+  const resultContainer = document.getElementById('result-container');
+  resultContainer.style.display = 'block';
+
+  // ----- Readiness score (gauge) -----
+  const totalHigh = document.querySelectorAll('.risk-high').length;
+  const totalMed  = document.querySelectorAll('.risk-med').length;
+  const penalty = (highRisks.length * 2) + (medRisks.length * 1);
+  const maxPenalty = (totalHigh * 2) + (totalMed * 1);
+  const score = Math.round(100 - (penalty / maxPenalty) * 100);
+
+  const panel  = document.getElementById('statusPanel');
+  const title  = document.getElementById('statusTitle');
+  const desc   = document.getElementById('statusDesc');
+  const meter  = document.getElementById('gaugeMeter');
+  const num    = document.getElementById('gaugeNum');
+
+  panel.classList.remove('s-red','s-amber','s-green');
+  let color;
+  if (highRisks.length > 0) {
+    panel.classList.add('s-red'); color = '#B52E36';
+    title.textContent = t.statusRed;  desc.textContent = t.statusRedDesc;
+  } else if (medRisks.length > 0) {
+    panel.classList.add('s-amber'); color = '#DF992B';
+    title.textContent = t.statusAmber; desc.textContent = t.statusAmberDesc;
+  } else {
+    panel.classList.add('s-green'); color = '#2E8B57';
+    title.textContent = t.statusGreen; desc.textContent = t.statusGreenDesc;
+  }
+
+  // Animate gauge
+  const C = 2 * Math.PI * 80;
+  meter.style.stroke = color;
+  meter.style.strokeDashoffset = C;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      meter.style.strokeDashoffset = C - (C * score / 100);
+    });
+  });
+  let start = null;
+  function count(ts){
+    if(!start) start = ts;
+    const p = Math.min((ts - start) / 1000, 1);
+    num.textContent = Math.round(score * (1 - Math.pow(1 - p, 3)));
+    if(p < 1) requestAnimationFrame(count);
+  }
+  requestAnimationFrame(count);
+
+  // ----- Data Map -----
+  const outDataMap = document.getElementById('outDataMap');
+  outDataMap.innerHTML = '';
+  if (dataMaps.length === 0 && highRisks.length === 0) {
+    outDataMap.innerHTML = `<li>${t.dmUnclear}</li>`;
+  } else {
+    dataMaps.forEach(item => outDataMap.innerHTML += `<li>${txt(item)}</li>`);
+    highRisks.forEach(item => {
+      if (item.dataset.key === 'sens') outDataMap.innerHTML += `<li><span class="highlight">${txt(item)}</span></li>`;
+    });
+  }
+
+  // ----- High-Risk Areas -----
+  const outHighRisk = document.getElementById('outHighRisk');
+  outHighRisk.innerHTML = '';
+  if (highRisks.length === 0) {
+    outHighRisk.innerHTML = `<li>${t.noCritical}</li>`;
+  } else {
+    highRisks.forEach(item => outHighRisk.innerHTML += `<li>${txt(item)}</li>`);
+  }
+
+  // ----- Compliance Gaps -----
+  const outGaps = document.getElementById('outGaps');
+  outGaps.innerHTML = '';
+  const allRisks = [...highRisks, ...medRisks];
+  if (allRisks.length === 0) {
+    outGaps.innerHTML = `<li>${t.basicOk}</li>`;
+  } else {
+    allRisks.forEach(item => outGaps.innerHTML += `<li>${t.gapPrefix}${txt(item)}</li>`);
+  }
+
+  // ----- Action Plan -----
+  const outAction = document.getElementById('outAction');
+  outAction.innerHTML = '';
+  if (allRisks.length === 0) {
+    outAction.innerHTML = `<li>${t.actAnnual}</li>`;
+  } else {
+    if (checkedKey('sens'))    outAction.innerHTML += `<li>${t.actSens}</li>`;
+    if (checkedKey('dsr'))     outAction.innerHTML += `<li>${t.actDsr}</li>`;
+    if (checkedKey('notice'))  outAction.innerHTML += `<li>${t.actNotice}</li>`;
+    if (checkedKey('dpa') || checkedKey('xborder')) outAction.innerHTML += `<li>${t.actDpaX}</li>`;
+    if (outAction.innerHTML === '') outAction.innerHTML += `<li>${t.actRopa}</li>`;
+  }
+
+  // Stamp assessment date for the printout (Buddhist Era for Thai)
+  document.getElementById('printDate').textContent =
+    new Date().toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB',
+      { day: 'numeric', month: 'long', year: 'numeric' });
+
+  if (doScroll) resultContainer.scrollIntoView({ behavior: 'smooth' });
+}
+
+function printResults() {
+  window.print();
+}
+
+// Initialize default language (fills info blocks, pitch, reco list)
+setLang('en');
+</script>
+
+</body>
+</html>
